@@ -20200,33 +20200,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1115249129}
   m_Mesh: {fileID: 4300020, guid: fb4b189d2629f3341a839074d8cff2da, type: 3}
---- !u!114 &1147114990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 155327118523789806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cdf0ce09c529184aaa4ba3737c62b53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  openSound: {fileID: 0}
-  closeSound: {fileID: 0}
-  doorVolume: 1
-  preloadDoorSounds: 1
-  openAngle: 90
-  animationSpeed: 2
-  invertDirection: 0
-  isLocked: 0
-  linkedDoor: {fileID: 0}
-  raycastRange: 3
-  interactKey: 101
-  doorTag: Door
-  interactionEnabled: 1
-  lockedDoorText: This door is locked!
-  lockedPromptDuration: 2
 --- !u!1 &1147311870
 GameObject:
   m_ObjectHideFlags: 0
@@ -34552,7 +34525,6 @@ GameObject:
   - component: {fileID: 6020554220746098803}
   - component: {fileID: 1738934271366556025}
   - component: {fileID: 3642635468586364445}
-  - component: {fileID: 1147114990}
   m_Layer: 3
   m_Name: Church1_End_A
   m_TagString: Untagged

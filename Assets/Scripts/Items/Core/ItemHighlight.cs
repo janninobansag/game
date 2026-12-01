@@ -119,7 +119,7 @@ public class ItemHighlight : MonoBehaviour
             new Vector3(Screen.width * 0.5f, Screen.height * 0.5f));
 
         ItemHighlight target = null;
-        if (Physics.Raycast(ray, out RaycastHit hit, maxRange))
+        if (Physics.Raycast(ray, out RaycastHit hit, maxRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             ItemHighlight candidate = hit.collider.GetComponentInParent<ItemHighlight>();
             if (candidate != null && candidate.CanBeHighlighted() &&

@@ -35,7 +35,7 @@ public class Key : MonoBehaviour
             new Vector3(Screen.width / 2, Screen.height / 2));
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, pickupRange))
+        if (Physics.Raycast(ray, out hit, pickupRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             if (hit.collider.gameObject == gameObject ||
                 hit.collider.transform.IsChildOf(transform))
