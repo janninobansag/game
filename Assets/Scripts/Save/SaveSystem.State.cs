@@ -527,7 +527,8 @@ public partial class SaveSystem : MonoBehaviour
             connection.DeleteAll<KeyData>();
             connection.DeleteAll<BatteryData>();
             connection.DeleteAll<RitualItemData>();
-            connection.DeleteAll<StaminaData>();
+            if (IsHardModeDatabase())
+                connection.DeleteAll<StaminaData>();
             connection.DeleteAll<SubtitleData>();
             connection.DeleteAll<IntroData>();
             // ── NEW: Delete ProgressionData ──

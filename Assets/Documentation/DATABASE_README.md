@@ -12,7 +12,7 @@ The game uses SQLite database files in Unity's persistent-data folder. These fil
 
 `settings.db` is separate so changing menu settings cannot create, overwrite, or damage a Normal or Hard player save.
 
-The two game-save filenames are reused inside each custom player's directory. The database schema is version 11; profiles separate progress by selecting a different directory and therefore different SQLite files:
+The two game-save filenames are reused inside each custom player's directory. The database schema is version 12; profiles separate progress by selecting a different directory and therefore different SQLite files:
 
 ```text
 Application.persistentDataPath/
@@ -71,7 +71,7 @@ Older `PlayerPrefs` values are automatically copied into `SettingsData` the firs
 
 ## Player-save database tables
 
-Each schema-version 11 player-save database has one `SaveProfileData` parent row. Every game-state table stores `SaveProfileId` and references that row through a SQLite foreign key. Deleting a profile cascades to its saved game state.
+Each schema-version 12 player-save database has one `SaveProfileData` parent row. Every game-state table stores `SaveProfileId` and references that row through a SQLite foreign key. Deleting a profile cascades to its saved game state.
 
 Normal and Hard modes share the following core tables, but each mode has its own database file.
 
@@ -89,12 +89,11 @@ Normal and Hard modes share the following core tables, but each mode has its own
 | `KeyData` | Used keys. | `SaveSystem.cs`, `Key.cs` |
 | `BatteryData` | Battery recharge amount, used state, and held state. | `SaveSystem.cs`, `BatteryPickup.cs` |
 | `RitualItemData` | Candle, cross, Bible, and other ritual-item reveal and placed state. | `SaveSystem.cs`, ritual item scripts |
-| `StaminaData` | Current Hard-mode stamina. | `SaveSystem.cs`, `StaminaController.cs` |
 | `SubtitleData` | Whether one-time subtitles have already triggered. | `SaveSystem.cs`, subtitle trigger scripts |
 | `IntroData` | Story intro section, sentence, and completion state. | `SaveSystem.cs`, `StoryIntro.cs` |
 | `ProgressionData` | Current progress points and total points used for the load-panel percentage. | `SaveSystem.cs`, `ProgressionSystem.cs`, `MenuManager.cs` |
 
-Hard mode also creates `WrenchData`, `GasData`, and `GeneratorCoverData` for the Chapter 2 generator sequence.
+Hard mode also creates `StaminaData` (current player stamina), `WrenchData`, `GasData`, and `GeneratorCoverData`. Chapter 1 initialization removes `StaminaData` from older Normal saves.
 
 ## Save and load flow
 

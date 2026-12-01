@@ -68,7 +68,8 @@ public partial class SaveSystem : MonoBehaviour
             connection.CreateTable<KeyData>();
             connection.CreateTable<BatteryData>();
             connection.CreateTable<RitualItemData>();
-            connection.CreateTable<StaminaData>();
+            if (IsHardModeDatabase())
+                connection.CreateTable<StaminaData>();
             connection.CreateTable<SubtitleData>();
             connection.CreateTable<IntroData>();
             connection.CreateTable<AIPositionData>();

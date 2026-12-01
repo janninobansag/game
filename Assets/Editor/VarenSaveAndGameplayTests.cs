@@ -39,9 +39,46 @@ public class VarenSaveAndGameplayTests
     }
 
     [Test]
-    public void SaveSchema_UsesVersionEleven()
+    public void SaveSchema_UsesVersionTwelve()
     {
-        Assert.That(RelationalSaveSchema.SchemaVersion, Is.EqualTo(11));
+        Assert.That(RelationalSaveSchema.SchemaVersion, Is.EqualTo(12));
+    }
+
+    [Test]
+    public void SaveSchema_StaminaExistsOnlyInHardMode_AndMigratesNormalSaves()
+    {
+        string normalPath = Path.Combine(Path.GetTempPath(), "VarenNormalStamina_" + Guid.NewGuid().ToString("N") + ".db");
+        string hardPath = Path.Combine(Path.GetTempPath(), "VarenHardStamina_" + Guid.NewGuid().ToString("N") + ".db");
+        try
+        {
+            using (SQLiteConnection normal = new SQLiteConnection(normalPath, SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create))
+            {
+                RelationalSaveSchema.Create(normal, false);
+                Assert.That(normal.GetTableInfo("StaminaData"), Is.Empty);
+
+                // An older Chapter 1 save may already contain the unwanted table.
+                normal.CreateTable<StaminaData>();
+                normal.Insert(new StaminaData { CurrentStamina = 40f });
+                normal.Execute("UPDATE SaveProfileData SET SchemaVersion = 11");
+                RelationalSaveSchema.Create(normal, false);
+
+                Assert.That(normal.GetTableInfo("StaminaData"), Is.Empty);
+                Assert.That(normal.ExecuteScalar<int>("SELECT SchemaVersion FROM SaveProfileData"), Is.EqualTo(12));
+            }
+
+            using (SQLiteConnection hard = new SQLiteConnection(hardPath, SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create))
+            {
+                RelationalSaveSchema.Create(hard, true);
+                hard.Insert(new StaminaData { CurrentStamina = 40f });
+                RelationalSaveSchema.Create(hard, true);
+                Assert.That(hard.Table<StaminaData>().First().CurrentStamina, Is.EqualTo(40f));
+            }
+        }
+        finally
+        {
+            if (File.Exists(normalPath)) File.Delete(normalPath);
+            if (File.Exists(hardPath)) File.Delete(hardPath);
+        }
     }
 
     [TestCase(false)]
@@ -185,7 +222,7 @@ public class VarenSaveAndGameplayTests
                 Assert.That(database.Table<DroppedItemData>().Count(), Is.EqualTo(1), "Inventory fruit must not have a world drop row.");
                 RelationalSaveSchema.Create(database, hardMode);
                 Assert.That(database.Table<DroppedItemData>().Count(), Is.EqualTo(1), "Reopening must not duplicate a banana drop.");
-                Assert.That(database.ExecuteScalar<int>("SELECT SchemaVersion FROM SaveProfileData"), Is.EqualTo(11));
+                Assert.That(database.ExecuteScalar<int>("SELECT SchemaVersion FROM SaveProfileData"), Is.EqualTo(12));
             }
         }
         finally
