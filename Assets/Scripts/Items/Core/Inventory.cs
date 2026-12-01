@@ -363,7 +363,8 @@ public class Inventory : MonoBehaviour
         float distanceToDrop = dropDistance;
         float itemRadius = GetDropCollisionRadius(item);
         float castDistance = dropDistance + itemRadius + dropWallClearance;
-        if (Physics.SphereCast(cam.transform.position, itemRadius, dropDirection, out RaycastHit obstacleHit, castDistance))
+        if (Physics.SphereCast(cam.transform.position, itemRadius, dropDirection, out RaycastHit obstacleHit,
+                castDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
             float safeDistance = obstacleHit.distance - itemRadius - dropWallClearance;
             // Do not apply a forward throw when any wall is inside the

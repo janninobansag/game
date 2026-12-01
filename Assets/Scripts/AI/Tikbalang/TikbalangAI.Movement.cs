@@ -38,13 +38,15 @@ public partial class TikbalangAI
 
         agent.isStopped = false;
 
-        if (navigationRecovery.ShouldRepath(agent))
-            ChooseNavigationFallback();
-
         if (Time.time >= navigationFallbackUntil && Time.time >= nextDestinationUpdate)
         {
+            // Keep the player as the destination while a valid chase path exists.
+            // A missing path at startup (or a brief NavMesh update) must not
+            // replace a reachable player with a random roaming destination.
             if (!SetChaseDestination())
                 ChooseNavigationFallback();
+            else
+                navigationRecovery.ResetProgress();
             nextDestinationUpdate = Time.time + destinationRefreshRate;
         }
 

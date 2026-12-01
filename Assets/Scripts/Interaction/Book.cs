@@ -70,7 +70,7 @@ public class Book : MonoBehaviour
 
         bool lookingAtThisBook = false;
         Ray ray = playerCamera.ScreenPointToRay(new Vector3(Screen.width * 0.5f, Screen.height * 0.5f));
-        if (Physics.Raycast(ray, out RaycastHit hit, readRange))
+        if (Physics.Raycast(ray, out RaycastHit hit, readRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             lookingAtThisBook = hit.collider.gameObject == gameObject || hit.collider.transform.IsChildOf(transform);
 
         BookUIController ui = BookUIController.GetOrCreate();
